@@ -4,6 +4,7 @@ const DEFAULT_MACHINE_BY_EMAIL:Record<string,string>={
  "prod2.ibicolors@gmail.com":"REV-01",
  "prod3.ibicolors@gmail.com":"REV-02",
  "prod.ibicolors@gmail.com":"ENR-01",
+ "prod4.ibicolors@gmail.com":"RAMA-01",
 };
 
 export function getDefaultMachineCode(email?:string|null){

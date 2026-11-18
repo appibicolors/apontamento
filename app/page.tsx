@@ -24,6 +24,7 @@ export default function Home() {
   const [modal, setModal] = useState<"microdata" | "import" | "pointing" | "machines" | "operators" | "history" | "admin" | "management" | "reports" | null>(null);
   const [pointingGrouped,setPointingGrouped]=useState(false);
   const [ordersOpen,setOrdersOpen]=useState(false);
+  const [tabletMoreOpen,setTabletMoreOpen]=useState(false);
   const [fileName, setFileName] = useState("");
   const [session, setSession] = useState<Session | null>(null);
   const [liveOrders, setLiveOrders] = useState<Ordem[]>([]);
@@ -78,6 +79,25 @@ export default function Home() {
         </nav>
         <div className="sidebar-bottom">{isAdmin&&<a href="#config"><span>⚙</span>Configurações</a>}<div className="user"><span className="avatar">PC</span><span><b>{session.user.email?.split("@")[0]}</b><small>{isAdmin?"Administrador":"Produção"}</small></span><button aria-label="Sair" onClick={()=>{saveSession(null);setSession(null)}}>↪</button></div></div>
       </aside>
+
+      <header className="tablet-nav" aria-label="Navegação para tablet">
+        <a className="tablet-brand" href="#painel" onClick={event=>{event.preventDefault();setModal(null);setOrdersOpen(false);setTabletMoreOpen(false)}} aria-label="Ibirapuera Produção - Painel"><span>IP</span><b>Ibirapuera</b></a>
+        <nav>
+          <button className={!modal&&!ordersOpen?"active":""} aria-current={!modal&&!ordersOpen?"page":undefined} onClick={()=>{setModal(null);setOrdersOpen(false);setTabletMoreOpen(false)}}><span>▦</span>Painel</button>
+          <button className={modal==="pointing"?"active":""} aria-current={modal==="pointing"?"page":undefined} onClick={()=>{setPointingGrouped(false);setOrdersOpen(false);setTabletMoreOpen(false);setModal("pointing")}}><span>◎</span>Apontamento</button>
+          <button className={ordersOpen?"active":""} aria-current={ordersOpen?"page":undefined} onClick={()=>{setModal(null);setTabletMoreOpen(false);setOrdersOpen(true)}}><span>▤</span>OPs</button>
+          <button className={tabletMoreOpen||(["history","machines","operators","management","reports","admin"] as Array<typeof modal>).includes(modal)?"active":""} aria-expanded={tabletMoreOpen} aria-controls="tablet-more-menu" onClick={()=>setTabletMoreOpen(open=>!open)}><span>•••</span>Mais</button>
+        </nav>
+        {tabletMoreOpen&&<><button className="tablet-more-scrim" aria-label="Fechar menu Mais" onClick={()=>setTabletMoreOpen(false)}/><div className="tablet-more-menu" id="tablet-more-menu" role="menu">
+          <button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("history")}}>◷ Histórico</button>
+          {isAdmin&&<button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("machines")}}>⚙ Máquinas</button>}
+          {isAdmin&&<button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("operators")}}>♙ Operadores</button>}
+          {isAdmin&&<button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("management")}}>▥ Gestão de máquinas</button>}
+          {isAdmin&&<button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("reports")}}>▧ Relatórios gerenciais</button>}
+          {isAdmin&&<button role="menuitem" onClick={()=>{setTabletMoreOpen(false);setModal("admin")}}>⌘ Administração</button>}
+          <button role="menuitem" onClick={()=>{setTabletMoreOpen(false);saveSession(null);setSession(null)}}>↪ Sair</button>
+        </div></>}
+      </header>
 
       <section className="workspace" id="painel">
         <header><div><p className="eyebrow">VISÃO GERAL</p><h1>Bom dia, {userName}</h1><p>Acompanhe o andamento da produção em tempo real.</p></div><div className="header-actions"><button className="scan" onClick={() => {setPointingGrouped(false);setModal("pointing")}}>⌗ <span>Escanear QR Code</span></button><button className="primary" onClick={()=>setModal("microdata")}>⌕ Buscar OP no Microdata</button><input ref={inputRef} type="file" accept="application/pdf" hidden onChange={(e) => fileSelected(e.target.files?.[0])}/></div></header>
