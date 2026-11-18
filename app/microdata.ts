@@ -31,7 +31,7 @@ export function microdataToParsedOrder(payload:MicrodataPayload):MicrodataOrder{
     cliente:text(payload.cliente),
     nf_entrada:text(payload.nf_entrada),
     data_op:text(payload.data_op),
-    prazo_dias:null,
+    prazo_dias:15,
     codigo_artigo:text(payload.codigo_artigo).toUpperCase(),
     artigo:text(payload.artigo),
     pecas:number(payload.pecas),

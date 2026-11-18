@@ -48,7 +48,7 @@ Deno.serve(async(req:Request)=>{
   const updated=await fetch(`${supabaseUrl}/rest/v1/rpc/atualizar_roteiro_microdata_backend`,{method:"POST",headers:{Authorization:`Bearer ${serviceKey}`,apikey:serviceKey,"Content-Type":"application/json"},body:JSON.stringify({p_usuario_id:user.id,p_ordem_id:orderId,p_empresa:canonical.empresa||company,p_operacoes:canonical.operacoes})});
   const body=await updated.json().catch(()=>({}));if(!updated.ok)return json({code:"route_update_failed",message:body.message??body.error??"Não foi possível revalidar o roteiro."},updated.status);return json(body);
  }
- const reviewed=input.ordem??{};const prazo=reviewed.prazo_dias==null?null:Number(reviewed.prazo_dias);
+ const reviewed=input.ordem??{};const prazo=reviewed.prazo_dias==null?15:Number(reviewed.prazo_dias);
  if(prazo!=null&&(!Number.isInteger(prazo)||prazo<0||prazo>3650))return json({code:"invalid_deadline",message:"Prazo deve ser um número inteiro entre 0 e 3650 dias."},400);
  const numeric=(value:unknown,fallback:number|null)=>{if(value==null||value==="")return fallback;const parsed=Number(value);return Number.isFinite(parsed)?parsed:fallback};
  const missing=[!canonical.cliente&&"Cliente não informado pelo ERP.",!canonical.artigo&&"Artigo não informado pelo ERP.",canonical.pecas==null&&"Peças não informadas pelo ERP.",canonical.metros==null&&"Metros não informados pelo ERP.",canonical.peso==null&&"Peso não informado pelo ERP."].filter(Boolean) as string[];
