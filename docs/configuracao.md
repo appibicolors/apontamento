@@ -42,3 +42,18 @@ a OP e todo o roteiro em uma única transação.
 A migração necessária é `supabase/018_integracao_microdata.sql`. Ela cria os
 contratos de gravação atômica para Microdata e PDF, sem limpar nem sobrescrever
 OPs existentes. A importação PDF permanece como contingência administrativa.
+
+### Relatório de metragem e faturamento
+
+A migration `supabase/migrations/20261129233453_metragem_microdata_cruzamento.sql`
+cria duas RPCs exclusivas para administradores: faturamento por competência e
+conciliação com apontamentos. A competência usa `emitida_em` do Microdata no
+fuso `America/Sao_Paulo`, com início inclusivo e fim exclusivo.
+
+O contrato de faturamento v1 fornece documentos e peças, mas não metragem por
+nota. Pela regra de negócio aprovada em 29/11/2026, uma OP com faturamento
+`total` conta sua metragem cadastrada pela importação Microdata uma única vez,
+independentemente da quantidade de notas ou apontamentos. Faturamento `parcial`
+não é convertido em metros e permanece identificado como não conciliável.
+Cancelamentos deixam de compor o total. A metragem local de OPs com atividade é
+exibida separadamente como proxy cadastral, nunca como produção física medida.
